@@ -1,0 +1,31 @@
+package de.umr.expressions.definition.atomic;
+
+import de.umr.event.schema.Attribute.DataType;
+
+/**
+ * A constant byte value
+ * @author Michael Körber
+ */
+public class ByteConstant extends Constant<Byte> {
+
+    /**
+     * @param value The value
+     */
+	public ByteConstant(Byte value) {
+		super(value,DataType.BYTE);
+	}
+	
+	public ByteConstant(Integer value) {
+		this( convert(value) );
+	}
+	
+	private static Byte convert( Integer value ) {
+		if ( value > Byte.MAX_VALUE || value < Byte.MIN_VALUE ) {
+			throw new IllegalArgumentException("Value out of range for byte: " + value);
+		}
+		else {
+			return Byte.valueOf(value.byteValue());
+		}
+	}
+
+}

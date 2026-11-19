@@ -1,0 +1,24 @@
+package de.umr.expressions.definition.bindings;
+
+import de.umr.event.schema.SchemaException;
+
+/**
+ * Indicates a duplicate variable binding. This may be a variable
+ * having the same name as an attribute of the event-stream or another
+ * variable with the same name.
+ * @author Michael Körber
+ *
+ */
+public class DuplicateBindingException extends SchemaException {
+
+    private static final long serialVersionUID = 1L;
+
+    public DuplicateBindingException(String message, Throwable cause) {
+        super(message, cause);
+    }
+
+    public DuplicateBindingException(String message) {
+        super(message);
+    }
+
+}
